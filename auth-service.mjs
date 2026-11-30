@@ -1,3 +1,13 @@
+// supabase.co (and Render) are unreachable from Russia, so the copy of the site
+// served from the game API host talks to Supabase Auth through its nginx proxy.
+export function resolveAuthConfig(config, origin) {
+  const proxied = config.proxiedSupabaseUrl;
+  try {
+    if (proxied && new URL(proxied).origin === origin) return { ...config, supabaseUrl: proxied };
+  } catch { /* fall back to the direct URL */ }
+  return config;
+}
+
 export function isAuthConfigured(config) {
   try {
     const url = new URL(config.supabaseUrl);
@@ -9,7 +19,7 @@ export function isAuthConfigured(config) {
       legacyAnon = payload.role === 'anon';
     }
     return url.protocol === 'https:' && !url.username && !url.password &&
-      url.pathname === '/' && !url.search && !url.hash &&
+      /^(\/[A-Za-z0-9_-]+)*\/?$/.test(url.pathname) && !url.search && !url.hash &&
       typeof key === 'string' && (key.startsWith('sb_publishable_') || legacyAnon);
   } catch { return false; }
 }

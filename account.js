@@ -1,6 +1,8 @@
-import { authConfig } from './auth-config.js';
-import { isAuthConfigured, createAccountService, authErrorMessage } from './auth-service.mjs';
+import { authConfig as configured } from './auth-config.js';
+import { isAuthConfigured, createAccountService, authErrorMessage, resolveAuthConfig } from './auth-service.mjs';
 import { initializeGameLogin } from './browser-login.mjs';
+
+const authConfig = resolveAuthConfig(configured, location.origin);
 
 const dialog = document.querySelector('#account-dialog');
 const form = document.querySelector('#account-form');
