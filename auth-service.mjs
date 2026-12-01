@@ -8,6 +8,35 @@ export function resolveAuthConfig(config, origin) {
   return config;
 }
 
+// Our proxy runs on a Russian VPS, which is unreachable from some other countries
+// (Ukraine). The mirror therefore tries the direct API first and keeps the proxy as
+// the fallback; the answer is remembered for a day so Russia does not wait every visit.
+export const ENDPOINT_CACHE_KEY = 'dead-spark-auth-endpoint-v1';
+const ENDPOINT_CACHE_MS = 24 * 60 * 60 * 1000;
+export async function chooseAuthConfig(config, origin, { fetchImpl = globalThis.fetch, storage = globalThis.localStorage, timeoutMs = 4000, now = Date.now } = {}) {
+  const resolved = resolveAuthConfig(config, origin);
+  if (resolved.supabaseUrl === config.supabaseUrl) return resolved;
+  const direct = { ...config, supabaseUrl: config.supabaseUrl };
+  try {
+    const cached = JSON.parse(storage?.getItem(ENDPOINT_CACHE_KEY) || 'null');
+    if (cached && now() - cached.at < ENDPOINT_CACHE_MS && [direct.supabaseUrl, resolved.supabaseUrl].includes(cached.url))
+      return { ...config, supabaseUrl: cached.url };
+  } catch { /* storage unavailable: probe */ }
+  let chosen = resolved;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetchImpl(`${config.supabaseUrl.replace(/\/$/, '')}/auth/v1/health`, {
+        headers: { apikey: config.publishableKey }, signal: controller.signal, cache: 'no-store',
+      });
+      if (response.ok) chosen = direct;
+    } finally { clearTimeout(timer); }
+  } catch { /* unreachable: keep the proxy */ }
+  try { storage?.setItem(ENDPOINT_CACHE_KEY, JSON.stringify({ url: chosen.supabaseUrl, at: now() })); } catch { /* ignore */ }
+  return chosen;
+}
+
 export function isAuthConfigured(config) {
   try {
     const url = new URL(config.supabaseUrl);

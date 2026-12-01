@@ -1,8 +1,9 @@
 import { authConfig as configured } from './auth-config.js';
-import { isAuthConfigured, createAccountService, authErrorMessage, resolveAuthConfig } from './auth-service.mjs';
+import { isAuthConfigured, createAccountService, authErrorMessage, resolveAuthConfig, chooseAuthConfig } from './auth-service.mjs';
 import { initializeGameLogin } from './browser-login.mjs';
 
-const authConfig = resolveAuthConfig(configured, location.origin);
+// Settled in initialize(): the mirror may switch from the proxy to the direct API.
+let authConfig = resolveAuthConfig(configured, location.origin);
 
 const dialog = document.querySelector('#account-dialog');
 const form = document.querySelector('#account-form');
@@ -138,7 +139,8 @@ async function initialize() {
   showMode('signin');
   if (!isAuthConfigured(authConfig)) return;
   try {
-    const { createClient } = await import('./vendor/supabase.js');
+    const [{ createClient }, chosen] = await Promise.all([import('./vendor/supabase.js'), chooseAuthConfig(configured, location.origin)]);
+    authConfig = chosen;
     const client = createClient(authConfig.supabaseUrl, authConfig.publishableKey, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'dead-spark-account-v1' },
     });
