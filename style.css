@@ -19,7 +19,7 @@ html { scroll-behavior: smooth; }
 .header { position: relative; z-index: var(--z-raised); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .header__bar { min-height: 72px; display: flex; align-items: center; gap: var(--space-xl); }
 .brand { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--color-ink); text-decoration: none; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1; white-space: nowrap; }
-.spark { width: 28px; height: 28px; flex-shrink: 0; fill: var(--color-accent); }
+.spark { width: 28px; height: 28px; flex-shrink: 0; fill: none; stroke: var(--color-spark); stroke-width: 5; stroke-linecap: round; }
 .header nav { display: flex; gap: var(--space-lg); margin-left: auto; font-size: var(--text-sm); }
 .header nav a { color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
 .header nav a:hover, .header nav a[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.4em; }
