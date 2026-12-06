@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0605"><meta name="description" content="Dead Spark: 2D survival-action в заснеженном постапокалиптическом мире. Исследуй, собирай, строй и выживай в одиночку или вместе."><title>Dead Spark: пока тлеет искра</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="preloader.css"><script src="preloader.js" defer></script><noscript><style>.preloader { display: none; }</style></noscript><link rel="stylesheet" href="map-zoom.css"><link rel="stylesheet" href="account.css"><link rel="stylesheet" href="support.css"><script src="app.js" defer></script><script type="module" src="account.js"></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0605"><meta name="description" content="Dead Spark: 2D survival-action в заснеженном постапокалиптическом мире. Исследуй, собирай, строй и выживай в одиночку или вместе."><title>Dead Spark: пока тлеет искра</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="preloader.css"><script src="preloader.js" defer></script><noscript><style>.preloader { display: none; }</style></noscript><link rel="stylesheet" href="map-zoom.css"><link rel="stylesheet" href="account.css?v=20261206"><link rel="stylesheet" href="support.css"><script src="app.js" defer></script><script type="module" src="account.js?v=20261206"></script></head>
 <body>
 <div class="preloader keep-motion" aria-hidden="true"><div class="preloader__stage keep-motion"><span class="preloader__runner keep-motion"></span><span class="preloader__ground keep-motion"></span></div><p class="preloader__label"><svg class="preloader__spark keep-motion" viewBox="0 0 64 64"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg>Пока тлеет искра</p></div>
 <a class="skip" href="#about">К содержанию</a>
@@ -20,7 +20,7 @@
   <div class="container support-contact__inner"><div><h2 id="support-title">Поддержка</h2><p>Вопросы по игре или проблемы с подключением? Напиши разработчику.</p></div>
   <div class="support-contact-links"><a href="https://t.me/belka_506" target="_blank" rel="noopener noreferrer">Telegram @belka_506</a><a href="https://vk.ru/mrazishkovich" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div></div>
 </aside>
-<footer><div class="container footer__inner"><a class="brand brand--mast" href="#home"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><div class="footer__row"><span>Пока тлеет искра, ты жив.</span><a href="#home">Наверх</a></div></div></footer>
+<footer><div class="container footer__inner"><a class="brand brand--mast" href="#home"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><div class="footer__row"><span>Пока тлеет искра, ты жив.</span><a href="#home">Наверх</a><a href="personal-data-consent.html">Согласие на обработку данных</a></div></div></footer>
 <dialog id="info-dialog"><button class="close" type="button" aria-label="Закрыть окно"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><h2 id="dialog-title"></h2><p id="dialog-text"></p><button class="button close-action" type="button">Понятно</button></dialog>
 <dialog id="map-dialog"><button class="close" type="button" aria-label="Закрыть карту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img src="assets/world.png" width="1560" height="1200" alt="Полная карта Dead Spark"><p>Dead Spark, авторская карта.</p></dialog>
 <dialog id="account-dialog" aria-labelledby="account-title" aria-describedby="account-status">
@@ -36,6 +36,13 @@
     <label id="email-field">Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
     <label id="password-field">Пароль<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
     <label id="confirm-field" hidden>Повтори пароль<input name="confirm_password" type="password" autocomplete="new-password" maxlength="128" required disabled></label>
+    <div id="consent-field" hidden>
+      <input id="personal-data-consent" name="personal_data_consent" type="checkbox" required disabled>
+      <div>
+        <label for="personal-data-consent">Даю согласие на обработку персональных данных</label>
+        <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия (новая вкладка)</a>
+      </div>
+    </div>
     <button id="account-submit" class="button" type="submit" disabled>Войти</button>
   </form>
   <button id="account-recover" type="button" class="text-button">Забыли пароль?</button>

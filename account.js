@@ -1,5 +1,5 @@
 import { authConfig as configured } from './auth-config.js';
-import { isAuthConfigured, createAccountService, authErrorMessage, resolveAuthConfig, chooseAuthConfig } from './auth-service.mjs';
+import { isAuthConfigured, createAccountService, authErrorMessage, resolveAuthConfig, chooseAuthConfig } from './auth-service.mjs?v=20261206';
 import { initializeGameLogin } from './browser-login.mjs';
 
 // Settled in initialize(): the mirror may switch from the proxy to the direct API.
@@ -16,6 +16,7 @@ const email = form.elements.email;
 const password = form.elements.password;
 const confirmPassword = form.elements.confirm_password;
 const displayName = form.elements.display_name;
+const consent = form.elements.personal_data_consent;
 const nameForm = document.querySelector('#name-form');
 const nameInput = document.querySelector('#name-input');
 let shownName = null;
@@ -42,10 +43,12 @@ function showMode(next) {
   document.querySelector('#email-field').hidden = update;
   document.querySelector('#password-field').hidden = recovery;
   document.querySelector('#confirm-field').hidden = !(signup || update);
+  document.querySelector('#consent-field').hidden = !signup;
   email.disabled = update;
   password.disabled = recovery;
   confirmPassword.disabled = !(signup || update);
   displayName.disabled = !signup;
+  consent.disabled = !signup;
   password.minLength = signup || update ? 12 : 1;
   password.autocomplete = signup || update ? 'new-password' : 'current-password';
   submit.textContent = ({ signin: 'Войти', signup: 'Создать аккаунт', recover: 'Отправить письмо', password: 'Сохранить пароль' })[next];
@@ -99,7 +102,7 @@ form.addEventListener('submit', async event => {
       user = await service.signIn(email.value, password.value);
       message('Вход выполнен. Для входа в игру нажми в её меню «Войти через сайт».');
     } else if (mode === 'signup') {
-      const result = await service.signUp(email.value, password.value, displayName.value);
+      const result = await service.signUp(email.value, password.value, displayName.value, consent.checked);
       if (result.confirmationRequired) {
         showMode('signin');
         message('Если регистрация доступна для этого адреса, придёт письмо. Подтверди email и затем войди.');

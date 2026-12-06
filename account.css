@@ -7,7 +7,7 @@
 #account-tabs button.active { background: var(--color-paper-3); color: var(--color-ink); }
 #account-tabs button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 #account-form label { display: block; margin: var(--space-md) 0; font-size: var(--text-sm); color: var(--color-ink-2); }
-#account-form input { display: block; width: 100%; min-height: 48px; margin-top: var(--space-xs); padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-well); background: var(--color-paper); color: var(--color-ink); font: var(--text-md) var(--font-body); outline: 2px solid transparent; outline-offset: 2px; }
+#account-form input:not([type="checkbox"]) { display: block; width: 100%; min-height: 48px; margin-top: var(--space-xs); padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-well); background: var(--color-paper); color: var(--color-ink); font: var(--text-md) var(--font-body); outline: 2px solid transparent; outline-offset: 2px; }
 #account-form input:focus-visible { outline-color: var(--color-focus); }
 #account-form input:disabled { background: var(--color-paper-3); color: var(--color-muted); opacity: 0.55; cursor: not-allowed; }
 #name-form { margin: var(--space-lg) 0; }
@@ -27,3 +27,7 @@
 .account-details p { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); overflow-wrap: break-word; }
 .account-details code { display: block; margin-top: var(--space-2xs); font: var(--text-sm) var(--font-outlier); color: var(--color-ink); overflow-wrap: anywhere; user-select: all; }
 .account-note { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+#consent-field { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-sm); padding-block: var(--space-xs); }
+#consent-field input { width: 1.25rem; height: 1.25rem; margin: 0.1rem 0 0; accent-color: var(--color-accent); cursor: pointer; }
+#consent-field label { margin: 0; line-height: 1.4; cursor: pointer; }
+#consent-field a { display: inline-block; margin-top: var(--space-2xs); color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 0.18em; }

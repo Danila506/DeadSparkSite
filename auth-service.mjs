@@ -60,6 +60,9 @@ export function normalizeDisplayName(value) {
   return name;
 }
 
+// Update together with the published text in personal-data-consent.html.
+const PERSONAL_DATA_CONSENT_VERSION = '2026-12-06';
+
 export function createAccountService(client, redirectTo) {
   const auth = client.auth;
   function checked(result) {
@@ -79,10 +82,20 @@ export function createAccountService(client, redirectTo) {
       if (!data.session || !data.user) throw new Error('invalid_session');
       return data.user;
     },
-    async signUp(email, password, displayName) {
+    async signUp(email, password, displayName, consentAccepted) {
+      if (consentAccepted !== true) throw new Error('personal_data_consent_required');
       const data = checked(await auth.signUp({
         email: email.trim(), password,
-        options: { emailRedirectTo: redirectTo, data: { display_name: normalizeDisplayName(displayName) } },
+        options: {
+          emailRedirectTo: redirectTo,
+          data: {
+            display_name: normalizeDisplayName(displayName),
+            personal_data_consent: {
+              version: PERSONAL_DATA_CONSENT_VERSION,
+              accepted_at: new Date().toISOString(),
+            },
+          },
+        },
       }));
       return { user: data.user, confirmationRequired: !data.session };
     },
@@ -112,6 +125,7 @@ export function authErrorMessage(error) {
     over_email_send_rate_limit: 'Лимит отправки писем. Попробуй позже.',
     over_request_rate_limit: 'Слишком много попыток. Попробуй позже.',
     signup_disabled: 'Регистрация временно отключена.',
+    personal_data_consent_required: 'Подтверди согласие на обработку персональных данных.',
     same_password: 'Новый пароль должен отличаться от прежнего.',
     invalid_session: 'Не удалось подтвердить вход. Попробуй ещё раз.',
     invalid_display_name: 'Ник должен быть от 2 до 32 символов.',

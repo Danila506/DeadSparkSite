@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111a13">
+  <title>Согласие на обработку персональных данных — Dead Spark</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .consent-document { max-width: 52rem; padding-block: var(--space-2xl); }
+    .consent-document h1 { margin-block: var(--space-lg) var(--space-sm); max-width: none; font-size: clamp(2rem, 6vw, 3.5rem); }
+    .consent-version { color: var(--color-muted); font-size: var(--text-sm); }
+    .consent-document section { margin-top: var(--space-xl); }
+    .consent-document h2 { margin-bottom: var(--space-xs); font-size: var(--text-title); }
+    .consent-document p + p { margin-top: var(--space-sm); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__bar">
+      <a class="brand" href="index.html">Dead Spark</a>
+    </div>
+  </header>
+  <main class="container consent-document">
+    <h1>Согласие на обработку персональных данных</h1>
+    <p class="consent-version">Редакция от <time datetime="2026-12-06">6 декабря 2026 г.</time></p>
+    <section aria-labelledby="consent-purpose">
+      <h2 id="consent-purpose">Оператор и цель обработки</h2>
+      <p>Оператор персональных данных — Беляк Данила Александрович, администратор проекта Dead Spark.</p>
+      <p>Отмечая поле согласия при регистрации на сайте Dead Spark, я даю оператору согласие на обработку моих персональных данных для создания и обслуживания единого аккаунта сайта и игры, подтверждения электронной почты, входа и восстановления доступа.</p>
+    </section>
+    <section aria-labelledby="consent-data">
+      <h2 id="consent-data">Какие данные обрабатываются</h2>
+      <p>Адрес электронной почты, никнейм, идентификатор аккаунта и сведения о подтверждении адреса. Вместе с аккаунтом сохраняются дата, время и редакция принятого согласия.</p>
+      <p>В рамках указанных целей данные собираются, записываются, хранятся, обновляются, используются и удаляются с помощью средств автоматизации. Адрес электронной почты и пароль передаются сервису Supabase Auth при регистрации и входе. Supabase Auth также отправляет письма для подтверждения адреса и восстановления доступа.</p>
+    </section>
+    <section aria-labelledby="consent-withdrawal">
+      <h2 id="consent-withdrawal">Срок действия и отзыв согласия</h2>
+      <p>Согласие действует до удаления аккаунта или до отзыва, в зависимости от того, что произойдёт раньше.</p>
+      <p>Чтобы отозвать согласие, отправь письмо на <a href="mailto:belakdanila9@gmail.com">belakdanila9@gmail.com</a> и укажи адрес электронной почты аккаунта.</p>
+    </section>
+  </main>
+</body>
+</html>
