@@ -1,58 +1,201 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0605"><meta name="description" content="Dead Spark: 2D survival-action в заснеженном постапокалиптическом мире. Исследуй, собирай, строй и выживай в одиночку или вместе."><title>Dead Spark: пока тлеет искра</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="preloader.css"><script src="preloader.js" defer></script><noscript><style>.preloader { display: none; }</style></noscript><link rel="stylesheet" href="map-zoom.css"><link rel="stylesheet" href="account.css?v=20261206"><link rel="stylesheet" href="support.css"><script src="app.js" defer></script><script type="module" src="account.js?v=20261206"></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111a13"><meta name="description" content="Dead Spark: 2D survival-action в заснеженном постапокалиптическом мире. Исследуй, собирай, строй и выживай в одиночку или вместе."><title>Dead Spark: пока тлеет искра</title><link rel="icon" href="favicon.svg?v=20261205.2" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css?v=20261205.2"><link rel="stylesheet" href="map-zoom.css?v=20261205.2"><link rel="stylesheet" href="account.css?v=20261206"><link rel="stylesheet" href="support.css?v=20261205.2"><script type="module" src="app.js?v=20261205"></script><script type="module" src="account.js?v=20261206"></script></head>
 <body>
-<div class="preloader keep-motion" aria-hidden="true"><div class="preloader__stage keep-motion"><span class="preloader__runner keep-motion"></span><span class="preloader__ground keep-motion"></span></div><p class="preloader__label"><svg class="preloader__spark keep-motion" viewBox="0 0 64 64"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg>Пока тлеет искра</p></div>
-<a class="skip" href="#about">К содержанию</a>
-<header class="header"><div class="container header__bar"><a class="brand" href="#home" aria-label="Dead Spark, на главную"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><nav aria-label="Основная навигация"><a href="#about">Об игре</a><a href="#world">Мир</a><a href="#coop">Кооператив</a><a href="servers.html">Серверы</a></nav><div class="header-actions"><button id="account-button" class="nav-cta" type="button" aria-haspopup="dialog" aria-controls="account-dialog">Вход и регистрация</button><a class="nav-cta" href="servers.html">Играть</a></div></div></header>
-<main>
-<section class="hero" id="home"><div class="container hero__grid"><div class="hero__text"><h1>Мир погас.<br>Ты ещё нет.</h1><p class="lead">Холод снаружи. Последний патрон в кармане. И целый мир, в котором ещё можно выжить.</p><div class="hero-actions"><a class="button" href="#start">Скачать лаунчер</a><button class="text-button" type="button" data-open="intro">Что такое Dead Spark</button></div><p class="hero-meta">PC и Android. Одиночная игра и кооператив.</p></div><figure class="hero-map shot" data-slot="hero" data-kind="product" data-alt="Кадр из игры: заснеженное поселение, дороги и лес"><img src="assets/world.png" width="1560" height="1200" alt="Снежная карта Dead Spark: заброшенные дома, дороги и лес" fetchpriority="high"><figcaption data-keep>Не дай погаснуть последней искре.</figcaption></figure></div></section>
-<section class="about" id="about"><div class="container about__grid"><div class="about-intro"><h2>Здесь каждый день уже победа.</h2><p>Dead Spark: 2D survival-action в заснеженном постапокалиптическом мире. Исследуй опустевшие поселения, ищи припасы и собирай снаряжение. У каждого выхода за порог есть цена.</p></div><ol class="mechanics"><li><div class="item-art"><img src="assets/bag.png" width="256" height="128" alt="Игровой спрайт сумки"></div><h3>Бери только нужное.</h3><p>Карманы не бесконечны. Еда, лекарства или запас патронов: решай, что поможет вернуться живым.</p><span class="tag">Лут и снаряжение</span></li><li><div class="item-art"><img src="assets/weapon.png" width="336" height="112" alt="Игровой спрайт оружия"></div><h3>Будь готов к встрече.</h3><p>Бандиты и волки не дадут расслабиться. Подбирай оружие, устанавливай модули и следи за боеприпасами.</p><span class="tag">Бой и выживание</span></li><li><div class="item-art"><img src="assets/wood.png" width="256" height="112" alt="Игровой спрайт древесины"></div><h3>Создавай, чтобы остаться.</h3><p>Находи материалы, создавай полезные предметы и устанавливай ограждения. Обживай мир шаг за шагом.</p><span class="tag">Крафт и строительство</span></li></ol></div></section>
-<section class="world" id="world"><div class="container"><div class="world-heading"><h2>У тишины есть своя карта.</h2><p>За поворотом может быть укрытие. А может, причина пожалеть о вылазке. Выбери отметку и осмотрись.</p></div><div class="map-frame"><div class="map-toolbar"><span>Полевая карта</span><button id="expand-map" type="button">Развернуть карту</button></div><div class="map-controls" role="group" aria-label="Выбор локации"><span>Локации</span><button type="button" data-place="settlement" aria-label="Приблизить локацию 01" aria-pressed="false">01</button><button type="button" data-place="garage" aria-label="Приблизить локацию 02" aria-pressed="false">02</button><button type="button" data-place="forest" aria-label="Приблизить локацию 03" aria-pressed="false">03</button><button id="reset-map" type="button" aria-label="Вернуть общий вид карты" disabled>Общий вид</button></div><div class="interactive-map"><div class="map-canvas"><img src="assets/world.png" width="1560" height="1200" alt="Обзор авторской карты Dead Spark с поселениями, лесом и дорогами" loading="lazy"><button class="pin pin-one" type="button" data-place="settlement" aria-label="Осмотреть поселение" aria-pressed="false">01</button><button class="pin pin-two" type="button" data-place="garage" aria-label="Осмотреть гаражи" aria-pressed="false">02</button><button class="pin pin-three" type="button" data-place="forest" aria-label="Осмотреть лес" aria-pressed="false">03</button></div></div><aside class="map-info" aria-live="polite"><span id="place-code">Точка 01, поселение</span><h3 id="place-title">За закрытыми дверями.</h3><p id="place-description">Обыскивай дома и контейнеры. Внутри могут остаться припасы, снаряжение и материалы для следующей вылазки.</p></aside></div><p class="map-caption">Изображение из проекта Dead Spark, три точки для исследования.</p></div></section>
-<section class="coop" id="coop"><div class="container coop__grid"><h2 class="coop-statement">Холодный мир.<br>Свои люди.</h2><div class="coop-copy"><p>Отправляйся в путь один или вместе с друзьями. В кооперативе можно исследовать мир, делиться находками и готовиться к следующей вылазке сообща.</p><a href="#start" class="text-link">Как начать играть</a></div><ul class="coop-features"><li>LAN-кооператив</li><li>Выделенные серверы</li><li>Общий мир</li></ul><p class="radio">Связь есть. Вместе теплее.</p></div></section>
-<section class="start" id="start"><div class="container start-grid"><div class="start-intro"><h2>Скачать лаунчер</h2><p>Выбери свою платформу. Dead Spark Launcher установит игру и поможет её обновлять.</p>
-<div class="launcher-downloads" role="group" aria-label="Скачать лаунчер Dead Spark">
-  <a class="button" href="https://185.135.80.243/launcher/DeadSparkLauncher.exe">Windows x64 (EXE)</a>
-  <a class="button button--ghost" href="https://185.135.80.243/android/launcher/DeadSparkLauncher.apk">Android (APK)</a>
-</div>
-<button class="text-button" type="button" data-open="access">Об игре и доступе</button></div><div class="faq"><details open><summary>Что меня ждёт в игре?</summary><p>Исследование снежного постапокалиптического мира, поиск лута, экипировка, крафт, строительство, выживание и бой. В одиночной игре есть процедурная генерация мира.</p></details><details><summary>Можно играть с друзьями?</summary><p>Да. В проекте есть LAN-кооператив, браузер серверов и поддержка выделенного сервера. Сетевой мир использует авторскую карту.</p></details><details><summary>На каких платформах?</summary><p>Лаунчер доступен для Windows x64 и Android.</p></details><details><summary>Где скачать игру?</summary><p>Скачай лаунчер в этом разделе и открой его, чтобы установить игру.</p></details></div></div></section>
-</main><aside class="support-contact" id="support" aria-labelledby="support-title">
-  <div class="container support-contact__inner"><div><h2 id="support-title">Поддержка</h2><p>Вопросы по игре или проблемы с подключением? Напиши разработчику.</p></div>
-  <div class="support-contact-links"><a href="https://t.me/belka_506" target="_blank" rel="noopener noreferrer">Telegram @belka_506</a><a href="https://vk.ru/mrazishkovich" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div></div>
-</aside>
-<footer><div class="container footer__inner"><a class="brand brand--mast" href="#home"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><div class="footer__row"><span>Пока тлеет искра, ты жив.</span><a href="#home">Наверх</a><a href="personal-data-consent.html">Согласие на обработку данных</a></div></div></footer>
-<dialog id="info-dialog"><button class="close" type="button" aria-label="Закрыть окно"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><h2 id="dialog-title"></h2><p id="dialog-text"></p><button class="button close-action" type="button">Понятно</button></dialog>
-<dialog id="map-dialog"><button class="close" type="button" aria-label="Закрыть карту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><img src="assets/world.png" width="1560" height="1200" alt="Полная карта Dead Spark"><p>Dead Spark, авторская карта.</p></dialog>
-<dialog id="account-dialog" aria-labelledby="account-title" aria-describedby="account-status">
-  <button id="account-close" class="close" type="button" aria-label="Закрыть аккаунт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  <h2 id="account-title">С возвращением.</h2>
-  <p class="account-subtitle">Один аккаунт для сайта и игры.</p>
-  <div id="account-tabs" role="group" aria-label="Вход или регистрация">
-    <button type="button" data-auth-mode="signin" aria-pressed="true">Вход</button>
-    <button type="button" data-auth-mode="signup" aria-pressed="false">Регистрация</button>
+<a class="skip" href="#main-content">К содержанию</a>
+<header class="header"><div class="container header__bar"><a class="brand" href="#home" aria-label="Dead Spark, на главную"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><nav aria-label="Основная навигация"><a href="#about">Игра</a><a href="#world">Карта</a><a href="#coop">Режимы</a><a href="servers.html">Серверы</a></nav><div class="header-actions"><button id="account-button" class="nav-cta" type="button" aria-haspopup="dialog" aria-controls="account-dialog">Войти</button><a class="nav-cta" href="https://deadspark-api.duckdns.org/play/">Играть</a></div></div></header>
+<main id="main-content">
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero-scene" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 40rem)" srcset="assets/berezovka-dusk-mobile.webp">
+      <img src="assets/berezovka-dusk.webp" width="1440" height="810" alt="" fetchpriority="high">
+    </picture>
+    <div class="hero-firelight keep-motion"></div>
+    <div class="hero-gust keep-motion"></div>
+    <div class="hero-snow hero-snow--far keep-motion"></div>
+    <div class="hero-snow hero-snow--near keep-motion"></div>
   </div>
-  <form id="account-form">
-    <label id="name-field" hidden>Имя выжившего<input name="display_name" type="text" autocomplete="nickname" minlength="2" maxlength="32" required disabled></label>
-    <label id="email-field">Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-    <label id="password-field">Пароль<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
-    <label id="confirm-field" hidden>Повтори пароль<input name="confirm_password" type="password" autocomplete="new-password" maxlength="128" required disabled></label>
-    <div id="consent-field" hidden>
-      <input id="personal-data-consent" name="personal_data_consent" type="checkbox" required disabled>
-      <div>
-        <label for="personal-data-consent">Даю согласие на обработку персональных данных</label>
-        <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия (новая вкладка)</a>
+  <div class="container hero__content">
+    <h1 id="hero-title">Мир погас.<br>Ты ещё нет.</h1>
+    <p class="lead">2D-выживание среди занесённых снегом деревень. Ищи припасы, держи огонь и решай, с кем идти дальше.</p>
+    <div class="hero-actions">
+      <a class="button" href="https://deadspark-api.duckdns.org/play/">Играть в браузере</a>
+      <a class="button button--ghost" href="#start">Скачать лаунчер</a>
+    </div>
+  </div>
+  <div class="container hero__footer">
+    <a class="hero-location" href="#world">Берёзовка</a>
+    <div class="hero-controls" role="group" aria-label="Эффекты">
+      <button id="sound-toggle" class="nav-cta" type="button" aria-pressed="false" hidden>Звук</button>
+      <button id="motion-toggle" class="nav-cta" type="button" aria-pressed="false" hidden>Движение</button>
+    </div>
+    <audio id="hero-ambience" data-src="assets/berezovka-ambience.mp3" preload="none" loop hidden></audio>
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="expedition-title">
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="expedition-title">Одна вылазка</h2>
+      <p>Выйди за припасами и успей вернуться к огню. У каждого выхода свой маршрут, свои находки и свои риски.</p>
+    </div>
+    <ol class="expedition">
+      <li>
+        <div class="expedition__media">
+          <img src="assets/road.webp" width="960" height="540" alt="Игрок на снежной колее в Берёзовке" loading="lazy">
+          <video muted playsinline preload="none" data-src="assets/road.mp4" aria-hidden="true"></video>
+          <button class="clip-play" type="button" aria-label="Воспроизвести эпизод «Найди дорогу»" hidden><span aria-hidden="true"></span></button>
+        </div>
+        <h3>Найди дорогу</h3>
+        <p>Двигайся от укрытия к укрытию. За дорогой начинается лес, где можно встретить волков.</p>
+      </li>
+      <li>
+        <div class="expedition__media">
+          <img src="assets/loot.webp" width="960" height="540" alt="Игрок осматривает заброшенный дом" loading="lazy">
+          <video muted playsinline preload="none" data-src="assets/loot.mp4" aria-hidden="true"></video>
+          <button class="clip-play" type="button" aria-label="Воспроизвести эпизод «Собери припасы»" hidden><span aria-hidden="true"></span></button>
+        </div>
+        <h3>Собери припасы</h3>
+        <p>Проверь комнаты и контейнеры. Реши, что унести в карманах и что оставить до следующей вылазки.</p>
+      </li>
+      <li>
+        <div class="expedition__media">
+          <img src="assets/fire.webp" width="960" height="540" alt="Горящий костёр на снегу рядом с игроком" loading="lazy">
+          <video muted playsinline preload="none" data-src="assets/fire.mp4" aria-hidden="true"></video>
+          <button class="clip-play" type="button" aria-label="Воспроизвести эпизод «Вернись к огню»" hidden><span aria-hidden="true"></span></button>
+        </div>
+        <h3>Вернись к огню</h3>
+        <p>Разожги костёр, приготовь еду и собери снаряжение для следующего выхода.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="world" id="world" aria-labelledby="world-title">
+  <div class="container">
+    <div class="section-heading world-heading">
+      <h2 id="world-title">Полевая карта</h2>
+      <p>Три посёлка из мира кооператива. Выбери посёлок и точку, чтобы приблизить её и посмотреть игровой кадр.</p>
+    </div>
+    <div class="atlas-tabs" role="group" aria-label="Посёлки">
+      <button type="button" data-region="berezovka" aria-pressed="true">Берёзовка</button>
+      <button type="button" data-region="pokrovka" aria-pressed="false">Покровка</button>
+      <button type="button" data-region="krutoyar" aria-pressed="false">Крутояр</button>
+    </div>
+    <div class="map-frame">
+      <div class="map-toolbar"><strong id="atlas-current">Берёзовка</strong><button id="expand-map" type="button">Развернуть карту</button></div>
+      <div class="map-controls">
+        <div id="atlas-landmarks" role="group" aria-label="Места на карте"></div>
+        <button id="reset-map" type="button" disabled>Общий вид</button>
+      </div>
+      <div class="map-layout">
+        <div class="interactive-map">
+          <div class="map-canvas">
+            <img src="assets/berezovka-atlas.webp" width="1440" height="810" alt="Берёзовка и окрестности" loading="lazy">
+            <div class="map-pins"></div>
+          </div>
+        </div>
+        <aside class="map-info" aria-live="polite">
+          <img id="place-image" src="assets/road.webp" width="960" height="540" alt="Снежная колея в Берёзовке" loading="lazy">
+          <div class="map-info__text"><h3 id="place-title">Берёзовка</h3><p id="place-description">Дома и гараж стоят у перекрёстка. С северной стороны колея выходит к окраине.</p></div>
+        </aside>
       </div>
     </div>
-    <button id="account-submit" class="button" type="submit" disabled>Войти</button>
-  </form>
-  <button id="account-recover" type="button" class="text-button">Забыли пароль?</button>
-  <div id="account-profile" hidden>
-    <div class="account-details"><strong id="account-name"></strong><p id="account-email"></p><p id="account-confirmed"></p><p>Постоянный ID аккаунта</p><code id="account-id"></code></div>
-    <form id="name-form" novalidate><label for="name-input">Никнейм</label><div class="name-form__row"><input id="name-input" name="display_name" type="text" autocomplete="nickname" minlength="2" maxlength="32" required><button id="name-submit" class="button button--ghost" type="submit">Сохранить</button></div></form>
-    <p class="account-subtitle">Этот ник видно в игре после входа через сайт или по email и паролю.</p>
-    <button id="account-logout" type="button" class="button">Выйти из аккаунта</button>
   </div>
-  <p id="account-status" role="status" aria-live="polite"></p>
-  <p class="account-note">Пароль обрабатывает сервис авторизации. Прогресс и предметы игры хранятся отдельно от аккаунта.</p>
+</section>
+
+<section class="coop" id="coop" aria-labelledby="coop-title">
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="coop-title">Как выживать</h2>
+      <p>Выбери свой маршрут или собери группу для вылазки в общий мир.</p>
+    </div>
+    <div class="modes">
+      <article>
+        <h3>Одиночная игра</h3>
+        <p>С новой игрой меняются дороги, расположение посёлков и путь к припасам.</p>
+        <a class="text-link" href="#start">Выбрать платформу</a>
+      </article>
+      <article>
+        <h3>Кооператив</h3>
+        <p>Исследуйте авторскую карту вместе. Подключайтесь к НСК-1, создайте интернет-лобби или сыграйте по локальной сети.</p>
+        <a class="text-link" href="servers.html">Открыть серверы</a>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="start" id="start" aria-labelledby="start-title">
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="start-title">Начать игру</h2>
+      <p>Выбери устройство. Для Windows и Android лаунчер установит игру и поможет её обновлять.</p>
+    </div>
+    <div class="platforms" aria-label="Платформы">
+      <article><h3>В браузере</h3><p>Играй онлайн без установки, в том числе на iPhone и iPad. Для входа понадобится аккаунт Dead Spark.</p><a class="button" href="https://deadspark-api.duckdns.org/play/">Играть в браузере</a></article>
+      <article><h3>Windows x64</h3><p>Установи ПК-версию через Dead Spark Launcher. Играй в одиночку или подключайся к серверу.</p><a class="button button--ghost" href="https://185.135.80.243/launcher/DeadSparkLauncher.exe">Скачать EXE</a></article>
+      <article><h3>Android</h3><p>Установи APK лаунчера и скачай игру. Для входа на НСК-1 выбери его в списке серверов в игре.</p><a class="button button--ghost" href="https://185.135.80.243/android/launcher/DeadSparkLauncher.apk">Скачать APK</a></article>
+    </div>
+    <div class="start-help">
+      <h3>Перед запуском</h3>
+      <div class="faq">
+        <details><summary>Где создать аккаунт?</summary><p>Открой «Войти» в шапке сайта и выбери «Регистрация». Для подтверждения адреса открой письмо от Dead Spark.</p></details>
+        <details><summary>Как сыграть с друзьями?</summary><p>Присоединитесь к одному серверу. Для частной игры один из вас может создать интернет-лобби и передать остальным код или запустить игру по локальной сети.</p></details>
+        <details><summary>Как запустить одиночную игру?</summary><p>Установи игру через лаунчер для Windows или Android и выбери «Новая игра» в главном меню.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <div class="footer-brand"><a class="brand" href="#home"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><p>2D-выживание в заснеженном мире.</p></div>
+    <nav class="footer-links" aria-label="Игра"><h2>Игра</h2><a href="#start">Скачать</a><a href="#world">Карта</a><a href="servers.html">Серверы</a></nav>
+    <section id="support" class="footer-links" aria-labelledby="support-title"><h2 id="support-title">Поддержка</h2><a href="https://t.me/belka_506" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://vk.ru/mrazishkovich" target="_blank" rel="noopener noreferrer">ВКонтакте</a><a href="personal-data-consent.html">Согласие на обработку данных</a></section>
+  </div>
+</footer>
+<dialog id="map-dialog" aria-label="Развёрнутая полевая карта"><button class="close" type="button" aria-label="Закрыть карту"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><figure><img src="assets/berezovka-atlas.webp" width="1440" height="810" alt="Берёзовка и окрестности" loading="lazy"><figcaption>Берёзовка</figcaption></figure></dialog>
+<dialog id="account-dialog" aria-labelledby="account-title" aria-describedby="account-subtitle">
+  <button id="account-close" class="close" type="button" aria-label="Закрыть аккаунт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="account-layout">
+    <div class="account-art" aria-hidden="true">
+      <img src="assets/fire.webp" width="960" height="540" alt="" loading="lazy">
+      <div class="account-art__brand"><svg class="spark" viewBox="0 0 64 64"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg>Dead Spark</div>
+    </div>
+    <section class="account-content" aria-labelledby="account-title">
+      <h2 id="account-title">Вход в аккаунт</h2>
+      <p id="account-subtitle" class="account-subtitle">Используй тот же email, что и в игре.</p>
+      <div id="account-tabs" role="group" aria-label="Вход или регистрация">
+        <button type="button" data-auth-mode="signin" aria-pressed="true">Вход</button>
+        <button type="button" data-auth-mode="signup" aria-pressed="false">Регистрация</button>
+      </div>
+      <form id="account-form">
+        <label id="name-field" hidden>Имя выжившего<input name="display_name" type="text" autocomplete="nickname" minlength="2" maxlength="32" required disabled></label>
+        <label id="email-field">Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label id="password-field">Пароль<input name="password" type="password" autocomplete="current-password" maxlength="128" required><small id="password-hint" hidden>Минимум 12 символов.</small></label>
+        <label id="confirm-field" hidden>Подтверди пароль<input name="confirm_password" type="password" autocomplete="new-password" maxlength="128" required disabled></label>
+        <div id="consent-field" hidden>
+          <input id="personal-data-consent" name="personal_data_consent" type="checkbox" required disabled>
+          <div>
+            <label for="personal-data-consent">Даю согласие на обработку персональных данных</label>
+            <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия (новая вкладка)</a>
+          </div>
+        </div>
+        <button id="account-submit" class="button" type="submit" disabled>Войти</button>
+      </form>
+      <button id="account-recover" type="button" class="text-button">Забыли пароль?</button>
+      <button id="account-back" type="button" class="text-button" hidden>Вернуться ко входу</button>
+      <div id="account-profile" hidden>
+        <div class="account-details"><strong id="account-name"></strong><p id="account-email"></p><p id="account-confirmed"></p></div>
+        <form id="name-form" novalidate>
+          <label for="name-input">Никнейм в игре</label>
+          <div class="name-form__row"><input id="name-input" name="display_name" type="text" autocomplete="nickname" minlength="2" maxlength="32" required><button id="name-submit" class="button button--ghost" type="submit">Сохранить</button></div>
+        </form>
+        <details class="account-id"><summary>ID аккаунта</summary><code id="account-id"></code></details>
+        <button id="account-logout" type="button" class="text-button">Выйти из аккаунта</button>
+      </div>
+      <p id="account-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
 </dialog>
 </body></html>

@@ -1,168 +1,97 @@
-const places = {
-    settlement: {
-        code: "Точка 01, поселение",
-        title: "За закрытыми дверями.",
-        text: "Обыскивай дома и контейнеры. Внутри могут остаться припасы, снаряжение и материалы для следующей вылазки.",
-    },
-    garage: {
-        code: "Точка 02, гаражи",
-        title: "Остатки прежней жизни.",
-        text: "Гаражи и хозяйственные постройки: ещё один повод свернуть с дороги. Осматривай помещения и проверяй хранилища.",
-    },
-    forest: {
-        code: "Точка 03, лес",
-        title: "В тишине ты не один.",
-        text: "За пределами поселений начинается лес. Собирай ресурсы, наблюдай за животными и будь готов к встрече с волками.",
-    },
-};
-const mapViewport = document.querySelector(".interactive-map");
-const mapCanvas = document.querySelector(".map-canvas");
-const mapImage = mapCanvas.querySelector("img");
-const resetMap = document.querySelector("#reset-map");
-// Coordinates refer to the original map image, independent of viewport size.
-const mapLocations = {
-    settlement: { x: 0.24, y: 0.65 },
-    garage: { x: 0.72, y: 0.24 },
-    forest: { x: 0.36, y: 0.17 },
-};
-let focusedPlace = null;
-// Map settings: duration in milliseconds and magnification relative to the overview.
-const mapSettings = { durationMs: 600, zoom: 2.5 };
-let camera = null;
-let animationFrame = 0;
-function paintCamera(value) {
-    camera = value;
-    mapCanvas.style.transform = `translate(${value.x}px, ${value.y}px) scale(${value.scale})`;
-    mapCanvas.style.setProperty("--pin-scale", 1 / value.scale);
-}
-function renderMap(animate = false) {
-    if (!mapImage.naturalWidth) return;
-    cancelAnimationFrame(animationFrame);
-    const width = mapViewport.clientWidth;
-    const height = mapViewport.clientHeight;
-    const imageWidth = mapImage.naturalWidth;
-    const imageHeight = mapImage.naturalHeight;
-    // Contain, not cover: the overview must show all four edges of the image.
-    // Never stretch the source beyond one image pixel per physical screen pixel.
-    const nativeScale = 1 / (window.devicePixelRatio || 1);
-    const fit = Math.min(width / imageWidth, height / imageHeight, nativeScale);
-    const scale = focusedPlace
-        ? Math.max(fit, Math.min(fit * mapSettings.zoom, nativeScale))
-        : fit;
-    const location = mapLocations[focusedPlace];
-    const offset = (size, imageSize, point) => {
-        const rendered = imageSize * scale;
-        if (!location || rendered <= size) return (size - rendered) / 2;
-        return Math.max(
-            size - rendered,
-            Math.min(0, size / 2 - point * rendered),
-        );
-    };
-    const target = {
-        x: offset(width, imageWidth, location?.x),
-        y: offset(height, imageHeight, location?.y),
-        scale,
-    };
-    mapCanvas.style.width = `${imageWidth}px`;
-    mapCanvas.style.height = `${imageHeight}px`;
-    mapCanvas.querySelectorAll("[data-place]").forEach((pin) => {
-        const point = mapLocations[pin.dataset.place];
-        pin.style.left = `${point.x * 100}%`;
-        pin.style.top = `${point.y * 100}%`;
-    });
-    if (!animate || !camera) {
-        paintCamera(target);
+import { setupAtlas } from './atlas.mjs';
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const hero = document.querySelector('.hero');
+const motionToggle = document.querySelector('#motion-toggle');
+const soundToggle = document.querySelector('#sound-toggle');
+const ambience = document.querySelector('#hero-ambience');
+const clips = document.querySelectorAll('.expedition video[data-src]');
+const visibleRatio = new Map();
+const manuallyPlayed = new Set();
+let motionEnabled = !reducedMotion.matches;
+let soundEnabled = false;
+let heroVisible = false;
+
+function updateSound() {
+    soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+    if (!soundEnabled || !heroVisible || document.hidden) {
+        ambience.pause();
         return;
     }
-    const start = { ...camera };
-    const startedAt = performance.now();
-    const frame = (now) => {
-        const progress = Math.min(
-            1,
-            (now - startedAt) / mapSettings.durationMs,
-        );
-        const ease = progress * progress * (3 - 2 * progress);
-        paintCamera({
-            x: start.x + (target.x - start.x) * ease,
-            y: start.y + (target.y - start.y) * ease,
-            scale: start.scale + (target.scale - start.scale) * ease,
-        });
-        if (progress < 1) animationFrame = requestAnimationFrame(frame);
-    };
-    animationFrame = requestAnimationFrame(frame);
-}
-function selectPlace(key) {
-    focusedPlace = key;
-    document.querySelectorAll("[data-place]").forEach((button) => {
-        const selected = button.dataset.place === key;
-        button.classList.toggle("active", selected);
-        button.setAttribute("aria-pressed", String(selected));
+    if (!ambience.hasAttribute('src')) ambience.src = ambience.dataset.src;
+    ambience.play().catch((error) => {
+        if (error.name === 'AbortError') return;
+        soundEnabled = false;
+        soundToggle.setAttribute('aria-pressed', 'false');
+        soundToggle.textContent = 'Звук недоступен';
+        soundToggle.disabled = true;
     });
-    const place = places[key || "settlement"];
-    document.querySelector("#place-code").textContent = key
-        ? place.code
-        : "Общий вид, выбери локацию";
-    document.querySelector("#place-title").textContent = key
-        ? place.title
-        : "Куда отправимся?";
-    document.querySelector("#place-description").textContent = key
-        ? place.text
-        : "Нажми на точку 01, 02 или 03, чтобы приблизить карту и осмотреть локацию. Между точками можно переключаться кнопками над картой.";
-    resetMap.disabled = !key;
-    renderMap(true);
 }
-document
-    .querySelectorAll("[data-place]")
-    .forEach((button) =>
-        button.addEventListener("click", () =>
-            selectPlace(button.dataset.place),
-        ),
-    );
-resetMap.addEventListener("click", () => selectPlace(null));
-mapImage.addEventListener("load", () => renderMap());
-new ResizeObserver(() => renderMap()).observe(mapViewport);
-selectPlace(null);
-const info = document.querySelector("#info-dialog");
-const copy = {
-    intro: {
-        title: "Пока тлеет искра.",
-        text: "Dead Spark: 2D survival-action для PC и Android. Исследуй снежный постапокалиптический мир, собирай лут, создавай предметы и сражайся. Следи за здоровьем, голодом, жаждой и состоянием экипировки. Играй в одиночку или исследуй общий мир с друзьями в кооперативе.",
-    },
-    access: {
-        title: "Перед первым шагом.",
-        text: "Лаунчер Dead Spark для Windows x64 и Android доступен в разделе скачивания. Через него можно установить и обновлять игру.",
-    },
-};
-document.querySelectorAll("[data-open]").forEach((button) =>
-    button.addEventListener("click", () => {
-        const content = copy[button.dataset.open];
-        document.querySelector("#dialog-title").textContent = content.title;
-        document.querySelector("#dialog-text").textContent = content.text;
-        info.showModal();
-    }),
-);
-document
-    .querySelector("#expand-map")
-    .addEventListener("click", () =>
-        document.querySelector("#map-dialog").showModal(),
-    );
-document.querySelectorAll("dialog").forEach((dialog) => {
-    dialog
-        .querySelectorAll(".close,.close-action")
-        .forEach((button) =>
-            button.addEventListener("click", () => dialog.close()),
-        );
-    dialog.addEventListener("click", (event) => {
-        if (dialog.id === "account-dialog") return;
-        if (event.target === dialog) {
-            const r = dialog.getBoundingClientRect();
-            if (
-                event.clientX < r.left ||
-                event.clientX > r.right ||
-                event.clientY < r.top ||
-                event.clientY > r.bottom
-            )
-                dialog.close();
+
+function updateClip(clip) {
+    const manual = manuallyPlayed.has(clip);
+    const allowed = manual || (motionEnabled && !navigator.connection?.saveData);
+    if (!allowed) clip.classList.remove('is-playing');
+    if (!allowed || document.hidden || (visibleRatio.get(clip) ?? 0) < (manual ? 0.1 : 0.55)) {
+        clip.pause();
+        return;
+    }
+    if (clip.ended) return;
+    if (!clip.hasAttribute('src')) clip.src = clip.dataset.src;
+    clip.play().catch(() => {});
+}
+
+function updateMotion() {
+    hero.classList.toggle('motion-on', motionEnabled && !document.hidden);
+    motionToggle.setAttribute('aria-pressed', String(motionEnabled));
+    clips.forEach(updateClip);
+}
+
+const observer = new IntersectionObserver((entries) => {
+    for (const { target, intersectionRatio } of entries) {
+        if (target === hero) {
+            heroVisible = intersectionRatio >= 0.1;
+            hero.classList.toggle('in-view', heroVisible);
+            updateSound();
+        } else {
+            visibleRatio.set(target, intersectionRatio);
+            updateClip(target);
         }
+    }
+}, { threshold: [0, 0.1, 0.55] });
+
+observer.observe(hero);
+clips.forEach((clip) => {
+    const replay = clip.parentElement.querySelector('.clip-play');
+    replay.hidden = false;
+    replay.addEventListener('click', () => {
+        manuallyPlayed.add(clip);
+        clip.currentTime = 0;
+        updateClip(clip);
     });
+    clip.addEventListener('playing', () => clip.classList.add('is-playing'));
+    observer.observe(clip);
 });
+
+motionToggle.hidden = false;
+motionToggle.addEventListener('click', () => {
+    motionEnabled = !motionEnabled;
+    if (!motionEnabled) manuallyPlayed.clear();
+    updateMotion();
+});
+reducedMotion.addEventListener('change', () => {
+    motionEnabled = !reducedMotion.matches;
+    if (!motionEnabled) manuallyPlayed.clear();
+    updateMotion();
+});
+soundToggle.hidden = false;
+soundToggle.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    updateSound();
+});
+document.addEventListener('visibilitychange', () => {
+    updateMotion();
+    updateSound();
+});
+updateMotion();
+setupAtlas(() => motionEnabled);

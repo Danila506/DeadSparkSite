@@ -8,6 +8,7 @@ let authConfig = resolveAuthConfig(configured, location.origin);
 const dialog = document.querySelector('#account-dialog');
 const form = document.querySelector('#account-form');
 const title = document.querySelector('#account-title');
+const subtitle = document.querySelector('#account-subtitle');
 const status = document.querySelector('#account-status');
 const submit = document.querySelector('#account-submit');
 const profile = document.querySelector('#account-profile');
@@ -19,6 +20,12 @@ const displayName = form.elements.display_name;
 const consent = form.elements.personal_data_consent;
 const nameForm = document.querySelector('#name-form');
 const nameInput = document.querySelector('#name-input');
+const modeCopy = {
+  signin: ['Вход в аккаунт', 'Используй тот же email, что и в игре.', 'Войти'],
+  signup: ['Создать аккаунт', 'Подтверди email, чтобы использовать аккаунт в игре.', 'Зарегистрироваться'],
+  recover: ['Восстановить доступ', 'Пришлём ссылку для смены пароля на email аккаунта.', 'Отправить письмо'],
+  password: ['Новый пароль', 'Задай пароль для сайта и игры.', 'Сохранить пароль'],
+};
 let shownName = null;
 let mode = 'signin';
 let user = null;
@@ -38,12 +45,16 @@ function showMode(next) {
   const signup = next === 'signup';
   const recovery = next === 'recover';
   const update = next === 'password';
-  title.textContent = ({ signin: 'С возвращением.', signup: 'Твоя история начинается.', recover: 'Вернём доступ.', password: 'Новый пароль.' })[next];
+  const [heading, description, action] = modeCopy[next];
+  title.textContent = heading;
+  subtitle.textContent = description;
+  dialog.dataset.accountMode = next;
   document.querySelector('#name-field').hidden = !signup;
   document.querySelector('#email-field').hidden = update;
   document.querySelector('#password-field').hidden = recovery;
   document.querySelector('#confirm-field').hidden = !(signup || update);
   document.querySelector('#consent-field').hidden = !signup;
+  document.querySelector('#password-hint').hidden = !(signup || update);
   email.disabled = update;
   password.disabled = recovery;
   confirmPassword.disabled = !(signup || update);
@@ -51,9 +62,8 @@ function showMode(next) {
   consent.disabled = !signup;
   password.minLength = signup || update ? 12 : 1;
   password.autocomplete = signup || update ? 'new-password' : 'current-password';
-  submit.textContent = ({ signin: 'Войти', signup: 'Создать аккаунт', recover: 'Отправить письмо', password: 'Сохранить пароль' })[next];
+  submit.textContent = action;
   document.querySelectorAll('[data-auth-mode]').forEach(button => {
-    button.classList.toggle('active', button.dataset.authMode === next);
     button.setAttribute('aria-pressed', String(button.dataset.authMode === next));
   });
   render();
@@ -63,11 +73,13 @@ function render() {
   const showProfile = !!user && mode !== 'password';
   form.hidden = showProfile;
   profile.hidden = !showProfile;
-  document.querySelector('#account-tabs').hidden = showProfile || mode === 'password';
+  document.querySelector('#account-tabs').hidden = showProfile || mode === 'password' || mode === 'recover';
   document.querySelector('#account-recover').hidden = showProfile || mode !== 'signin';
-  accountButton.textContent = user ? 'Мой аккаунт' : 'Вход и регистрация';
+  document.querySelector('#account-back').hidden = showProfile || mode !== 'recover';
+  accountButton.textContent = user ? 'Аккаунт' : 'Войти';
   if (showProfile) {
-    title.textContent = 'На связи, выживший.';
+    title.textContent = 'Мой аккаунт';
+    subtitle.textContent = 'Управляй никнеймом и данными аккаунта.';
     const name = user.user_metadata?.display_name || '';
     document.querySelector('#account-name').textContent = name || 'Выживший';
     // Refill the field only when the stored name changes, never over the player's typing.
@@ -78,7 +90,7 @@ function render() {
   }
   submit.disabled = busy || !service;
   dialog.setAttribute('aria-busy', String(busy));
-  document.querySelectorAll('[data-auth-mode], #account-logout, #account-recover, #name-submit').forEach(button => button.disabled = busy);
+  document.querySelectorAll('[data-auth-mode], #account-logout, #account-recover, #account-back, #name-submit').forEach(button => button.disabled = busy);
 }
 accountButton.addEventListener('click', () => {
   if (!recoverySession) showMode('signin');
@@ -86,8 +98,10 @@ accountButton.addEventListener('click', () => {
   if (!service) message('Регистрация ещё не открыта. Подключение сервиса аккаунтов готовится.');
 });
 document.querySelectorAll('[data-auth-mode]').forEach(button => button.addEventListener('click', () => showMode(button.dataset.authMode)));
-document.querySelector('#account-recover').addEventListener('click', () => showMode('recover'));
-document.querySelector('#account-close').addEventListener('click', () => { form.reset(); dialog.close(); });
+document.querySelector('#account-recover').addEventListener('click', () => { showMode('recover'); email.focus(); });
+document.querySelector('#account-back').addEventListener('click', () => { showMode('signin'); email.focus(); });
+document.querySelector('#account-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => form.reset());
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -112,7 +126,7 @@ form.addEventListener('submit', async event => {
       message('Если аккаунт с таким email существует, придёт письмо со ссылкой восстановления.');
     } else {
       await service.updatePassword(password.value);
-      recoverySession = false; mode = 'signin';
+      recoverySession = false; showMode('signin');
       message('Пароль обновлён. Используй новый пароль на сайте и в игре.');
     }
     password.value = ''; confirmPassword.value = '';
@@ -157,7 +171,7 @@ async function initialize() {
         recoverySession = true; showMode('password');
         if (!dialog.open) dialog.showModal();
       }
-      if (event === 'SIGNED_OUT') { recoverySession = false; mode = 'signin'; }
+      if (event === 'SIGNED_OUT') { recoverySession = false; showMode('signin'); }
       render();
     });
     // A cached user is informational only; verify the initial identity with Auth.

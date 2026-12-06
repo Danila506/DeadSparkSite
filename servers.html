@@ -1,85 +1,118 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0605">
-<meta name="description" content="Официальные серверы Dead Spark. Выбери мир и подключись через лаунчер Windows.">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111a13">
+<meta name="description" content="Официальные серверы Dead Spark. Войди в НСК-1 через браузер или лаунчер Dead Spark.">
 <title>Серверы Dead Spark</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="preloader.css"><script src="preloader.js" defer></script><noscript><style>.preloader { display: none; }</style></noscript><link rel="stylesheet" href="account.css?v=20261206"><link rel="stylesheet" href="support.css"><link rel="stylesheet" href="servers.css">
+<link rel="icon" href="favicon.svg?v=20261205.2" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css?v=20261205.2"><link rel="stylesheet" href="account.css?v=20261206"><link rel="stylesheet" href="support.css?v=20261205.2"><link rel="stylesheet" href="servers.css?v=20261205.2">
 <script src="servers.js" defer></script><script type="module" src="account.js?v=20261206"></script>
 </head>
 <body class="servers-page">
-<div class="preloader keep-motion" aria-hidden="true"><div class="preloader__stage keep-motion"><span class="preloader__runner keep-motion"></span><span class="preloader__ground keep-motion"></span></div><p class="preloader__label"><svg class="preloader__spark keep-motion" viewBox="0 0 64 64"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg>Пока тлеет искра</p></div>
-<a class="skip" href="#servers-title">К содержанию</a>
-<header class="header"><div class="container header__bar"><a class="brand" href="index.html" aria-label="Dead Spark, на главную"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><nav aria-label="Основная навигация"><a href="index.html#about">Об игре</a><a href="index.html#world">Мир</a><a href="index.html#coop">Кооператив</a><a href="servers.html" aria-current="page">Серверы</a></nav><div class="header-actions"><button id="account-button" class="nav-cta" type="button" aria-haspopup="dialog" aria-controls="account-dialog">Вход и регистрация</button><a class="nav-cta" href="index.html">Об игре</a></div></div></header>
-<main>
+<a class="skip" href="#main-content">К содержанию</a>
+<header class="header"><div class="container header__bar"><a class="brand" href="index.html" aria-label="Dead Spark, на главную"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><nav aria-label="Основная навигация"><a href="index.html#about">Игра</a><a href="index.html#world">Карта</a><a href="index.html#coop">Режимы</a><a href="servers.html" aria-current="page">Серверы</a></nav><div class="header-actions"><button id="account-button" class="nav-cta" type="button" aria-haspopup="dialog" aria-controls="account-dialog">Войти</button><a class="nav-cta" href="https://deadspark-api.duckdns.org/play/">Играть</a></div></div></header>
+<main id="main-content">
 <section class="server-intro container" aria-labelledby="servers-title">
-<h1 id="servers-title">Найди своих.<br>Войди в мир.</h1>
-<p class="lead">Выбери сервер и продолжи выживание вместе с другими. Лаунчер подготовит нужную версию игры и начнёт подключение.</p>
+  <h1 id="servers-title">Серверы</h1>
+  <p class="lead">Войди в общий мир Dead Spark и отправляйся на вылазку вместе с другими игроками.</p>
 </section>
-<section class="server-directory container" aria-label="Список серверов">
-<div class="directory-heading"><strong>Официальные серверы</strong><span>Доступен для выбора: 1</span></div>
-<article class="server-card" aria-labelledby="nsk-name">
-<div class="server-cover shot" data-slot="server-cover" data-kind="product" data-alt="Кадр из игры: общий мир НСК-1"><img src="assets/world.png" width="1560" height="1200" alt="Авторская снежная карта Dead Spark с домами, дорогами и лесом"><span class="cover-caption" data-keep>Общий мир Dead Spark</span></div>
-<div class="server-details">
-<h2 id="nsk-name">НСК-1</h2>
-<p class="server-description">Снежные поселения, заброшенные дома и лес за последней дорогой. Исследуй мир, собирай припасы и готовься к следующей вылазке.</p>
-<dl class="server-facts"><div><dt>Режим</dt><dd>Совместное выживание</dd></div><div><dt>Адрес</dt><dd>185.135.80.243:2456</dd></div></dl>
-<div class="server-connect"><a id="connect-nsk-1" class="button" href="deadspark://join?server=nsk-1">Подключиться</a><span class="connect-note">Откроется Dead Spark Launcher<br>Для Windows x64</span></div>
-<div class="server-connect"><a id="play-browser-nsk-1" class="button button--ghost" href="https://deadspark-api.duckdns.org/play/" target="_blank" rel="noopener">Играть в браузере</a><span class="connect-note">iPhone, iPad и любой браузер<br>Без установки, вход по email и паролю</span></div>
-<p class="availability">Доступность сервера проверяется при подключении.</p>
-<p id="connection-feedback" class="connection-feedback" role="status" aria-live="polite" hidden></p>
-</div>
-</article>
-<section class="join-guide" aria-labelledby="guide-title">
-<div><h2 id="guide-title">От сайта<br>до первой вылазки.</h2><p>Нужен лаунчер Dead Spark для Windows. После первого запуска связь с кнопкой подключения настраивается автоматически.</p><p>На Android установи APK, затем скачай игру через лаунчер и выбери НСК-1 в игре.</p>
-<div class="launcher-downloads" role="group" aria-label="Скачать лаунчер Dead Spark">
-  <a class="button" href="https://185.135.80.243/launcher/DeadSparkLauncher.exe">Windows x64 (EXE)</a>
-  <a class="button button--ghost" href="https://185.135.80.243/android/launcher/DeadSparkLauncher.apk">Android (APK)</a>
-</div></div>
-<ol class="join-steps">
-<li><h3>Запусти лаунчер один раз</h3><p>Сохрани его в постоянной папке и выбери место для игры.</p></li>
-<li><h3>Нажми «Подключиться» на сайте</h3><p>Если браузер спросит разрешение открыть Dead Spark Launcher, подтверди переход.</p></li>
-<li><h3>Дождись подготовки игры</h3><p>Лаунчер установит или обновит нужную сборку и начнёт подключение к НСК-1. Обычная кнопка «Играть» в лаунчере открывает главное меню.</p></li>
-</ol>
-</section>
-<details class="join-troubleshooting"><summary>Лаунчер не открылся: что делать?</summary><p>Проверь, что лаунчер скачан и хотя бы один раз запущен на этом компьютере. Затем нажми «Подключиться» ещё раз и разреши браузеру открыть приложение. Если лаунчер был перемещён, запусти его из новой папки. Если связь со ссылками не восстановилась, напиши разработчику в <a href="https://t.me/belka_506" target="_blank" rel="noopener noreferrer">Telegram @belka_506</a> или <a href="https://vk.ru/mrazishkovich" target="_blank" rel="noopener noreferrer">ВКонтакте</a>. Также можно открыть игру и выбрать НСК-1 в разделе LAN → «Официальные».</p></details>
+<section class="server-directory container" aria-label="Официальные серверы">
+  <article class="server-card" aria-labelledby="nsk-name">
+    <div class="server-details">
+      <p class="server-kind">Официальный сервер</p>
+      <h2 id="nsk-name">НСК-1</h2>
+      <p class="server-description">Совместное выживание на авторской карте. Снежные посёлки, заброшенные дома и дороги между ними.</p>
+      <dl class="server-facts"><dt>Адрес сервера</dt><dd>185.135.80.243:2456</dd></dl>
+      <div class="server-connect">
+        <a id="play-browser-nsk-1" class="button" href="https://deadspark-api.duckdns.org/play/">Играть в браузере</a>
+        <span class="connect-note">Без установки. Нужен аккаунт Dead Spark.</span>
+      </div>
+      <div class="server-connect">
+        <a id="connect-nsk-1" class="button button--ghost" href="deadspark://join?server=nsk-1">Подключиться</a>
+        <span class="connect-note">Откроется лаунчер на Windows x64.</span>
+      </div>
+      <div class="server-connect">
+        <a class="text-link" href="#android-guide">Установка на Android</a>
+        <span class="connect-note">После установки выбери НСК-1 в игре.</span>
+      </div>
+      <p class="availability">Доступность проверяется при подключении.</p>
+      <p id="connection-feedback" class="connection-feedback" role="status" aria-live="polite" hidden></p>
+    </div>
+    <figure class="server-cover"><img src="assets/pokrovka-atlas.webp" width="1440" height="810" alt="Вид на Покровку в игре Dead Spark"><figcaption>Покровка, общий мир НСК-1</figcaption></figure>
+  </article>
+  <section class="join-guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Установка лаунчера</h2>
+    <div class="join-options">
+      <article>
+        <h3>Windows x64</h3>
+        <ol class="join-steps">
+          <li>Скачай EXE и запусти его один раз, чтобы настроить открытие ссылок из браузера.</li>
+          <li>Нажми «Подключиться» на сайте и разреши браузеру открыть Dead Spark Launcher.</li>
+          <li>Лаунчер установит или обновит игру и начнёт подключение к НСК-1.</li>
+        </ol>
+        <a class="button button--ghost" href="https://185.135.80.243/launcher/DeadSparkLauncher.exe">Скачать EXE</a>
+      </article>
+      <article id="android-guide">
+        <h3>Android</h3>
+        <ol class="join-steps">
+          <li>Скачай APK и установи лаунчер.</li>
+          <li>Открой лаунчер и скачай игру.</li>
+          <li>В игре выбери НСК-1 в списке официальных серверов.</li>
+        </ol>
+        <a class="button button--ghost" href="https://185.135.80.243/android/launcher/DeadSparkLauncher.apk">Скачать APK</a>
+      </article>
+    </div>
+    <details class="join-troubleshooting"><summary>Лаунчер не открылся</summary><p>Запусти лаунчер из его текущей папки, затем снова нажми «Подключиться» и подтверди переход. Если ссылка не сработала, открой игру и выбери НСК-1 в разделе LAN → «Официальные». За помощью можно обратиться в <a href="#support">поддержку</a>.</p></details>
+  </section>
 </section>
 </main>
-<aside class="support-contact" id="support" aria-labelledby="support-title">
-  <div class="container support-contact__inner"><div><h2 id="support-title">Поддержка</h2><p>Вопросы по игре или проблемы с подключением? Напиши разработчику.</p></div>
-  <div class="support-contact-links"><a href="https://t.me/belka_506" target="_blank" rel="noopener noreferrer">Telegram @belka_506</a><a href="https://vk.ru/mrazishkovich" target="_blank" rel="noopener noreferrer">ВКонтакте</a></div></div>
-</aside>
-<footer><div class="container footer__inner"><a class="brand brand--mast" href="index.html"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><div class="footer__row"><span>Пока тлеет искра, ты жив.</span><a href="index.html">На главную</a><a href="personal-data-consent.html">Согласие на обработку данных</a></div></div></footer>
-<dialog id="account-dialog" aria-labelledby="account-title" aria-describedby="account-status">
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <div class="footer-brand"><a class="brand" href="index.html"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><p>2D-выживание в заснеженном мире.</p></div>
+    <nav class="footer-links" aria-label="Игра"><h2>Игра</h2><a href="index.html#start">Скачать</a><a href="index.html#world">Карта</a><a href="servers.html">Серверы</a></nav>
+    <section id="support" class="footer-links" aria-labelledby="support-title"><h2 id="support-title">Поддержка</h2><a href="https://t.me/belka_506" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://vk.ru/mrazishkovich" target="_blank" rel="noopener noreferrer">ВКонтакте</a><a href="personal-data-consent.html">Согласие на обработку данных</a></section>
+  </div>
+</footer>
+<dialog id="account-dialog" aria-labelledby="account-title" aria-describedby="account-subtitle">
   <button id="account-close" class="close" type="button" aria-label="Закрыть аккаунт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  <h2 id="account-title">С возвращением.</h2>
-  <p class="account-subtitle">Один аккаунт для сайта и игры.</p>
-  <div id="account-tabs" role="group" aria-label="Вход или регистрация">
-    <button type="button" data-auth-mode="signin" aria-pressed="true">Вход</button>
-    <button type="button" data-auth-mode="signup" aria-pressed="false">Регистрация</button>
-  </div>
-  <form id="account-form">
-    <label id="name-field" hidden>Имя выжившего<input name="display_name" type="text" autocomplete="nickname" minlength="2" maxlength="32" required disabled></label>
-    <label id="email-field">Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-    <label id="password-field">Пароль<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
-    <label id="confirm-field" hidden>Повтори пароль<input name="confirm_password" type="password" autocomplete="new-password" maxlength="128" required disabled></label>
-    <div id="consent-field" hidden>
-      <input id="personal-data-consent" name="personal_data_consent" type="checkbox" required disabled>
-      <div>
-        <label for="personal-data-consent">Даю согласие на обработку персональных данных</label>
-        <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия (новая вкладка)</a>
-      </div>
+  <div class="account-layout">
+    <div class="account-art" aria-hidden="true">
+      <img src="assets/fire.webp" width="960" height="540" alt="" loading="lazy">
+      <div class="account-art__brand"><svg class="spark" viewBox="0 0 64 64"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg>Dead Spark</div>
     </div>
-    <button id="account-submit" class="button" type="submit" disabled>Войти</button>
-  </form>
-  <button id="account-recover" type="button" class="text-button">Забыли пароль?</button>
-  <div id="account-profile" hidden>
-    <div class="account-details"><strong id="account-name"></strong><p id="account-email"></p><p id="account-confirmed"></p><p>Постоянный ID аккаунта</p><code id="account-id"></code></div>
-    <form id="name-form" novalidate><label for="name-input">Никнейм</label><div class="name-form__row"><input id="name-input" name="display_name" type="text" autocomplete="nickname" minlength="2" maxlength="32" required><button id="name-submit" class="button button--ghost" type="submit">Сохранить</button></div></form>
-    <p class="account-subtitle">Этот ник видно в игре после входа через сайт или по email и паролю.</p>
-    <button id="account-logout" type="button" class="button">Выйти из аккаунта</button>
+    <section class="account-content" aria-labelledby="account-title">
+      <h2 id="account-title">Вход в аккаунт</h2>
+      <p id="account-subtitle" class="account-subtitle">Используй тот же email, что и в игре.</p>
+      <div id="account-tabs" role="group" aria-label="Вход или регистрация">
+        <button type="button" data-auth-mode="signin" aria-pressed="true">Вход</button>
+        <button type="button" data-auth-mode="signup" aria-pressed="false">Регистрация</button>
+      </div>
+      <form id="account-form">
+        <label id="name-field" hidden>Имя выжившего<input name="display_name" type="text" autocomplete="nickname" minlength="2" maxlength="32" required disabled></label>
+        <label id="email-field">Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label id="password-field">Пароль<input name="password" type="password" autocomplete="current-password" maxlength="128" required><small id="password-hint" hidden>Минимум 12 символов.</small></label>
+        <label id="confirm-field" hidden>Подтверди пароль<input name="confirm_password" type="password" autocomplete="new-password" maxlength="128" required disabled></label>
+        <div id="consent-field" hidden>
+          <input id="personal-data-consent" name="personal_data_consent" type="checkbox" required disabled>
+          <div>
+            <label for="personal-data-consent">Даю согласие на обработку персональных данных</label>
+            <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия (новая вкладка)</a>
+          </div>
+        </div>
+        <button id="account-submit" class="button" type="submit" disabled>Войти</button>
+      </form>
+      <button id="account-recover" type="button" class="text-button">Забыли пароль?</button>
+      <button id="account-back" type="button" class="text-button" hidden>Вернуться ко входу</button>
+      <div id="account-profile" hidden>
+        <div class="account-details"><strong id="account-name"></strong><p id="account-email"></p><p id="account-confirmed"></p></div>
+        <form id="name-form" novalidate>
+          <label for="name-input">Никнейм в игре</label>
+          <div class="name-form__row"><input id="name-input" name="display_name" type="text" autocomplete="nickname" minlength="2" maxlength="32" required><button id="name-submit" class="button button--ghost" type="submit">Сохранить</button></div>
+        </form>
+        <details class="account-id"><summary>ID аккаунта</summary><code id="account-id"></code></details>
+        <button id="account-logout" type="button" class="text-button">Выйти из аккаунта</button>
+      </div>
+      <p id="account-status" role="status" aria-live="polite"></p>
+    </section>
   </div>
-  <p id="account-status" role="status" aria-live="polite"></p>
-  <p class="account-note">Пароль обрабатывает сервис авторизации. Прогресс и предметы игры хранятся отдельно от аккаунта.</p>
 </dialog>
 </body></html>
