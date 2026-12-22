@@ -10,3 +10,21 @@
   .footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); }
   .footer-brand { grid-column: 1 / -1; }
 }
+
+/* Boosty: the only warm accent on the site, so it stands apart from the lime play buttons. */
+.header nav .nav-boosty { padding-inline: var(--space-sm); border-radius: var(--radius-control); box-shadow: inset 0 0 0 1px var(--heat-4); color: var(--heat-4); font-weight: 600; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.header nav .nav-boosty:hover { background: var(--heat-4); color: var(--heat-0); text-decoration: none; }
+.header nav .nav-boosty:focus-visible { outline-offset: -2px; }
+.boosty { padding-block: clamp(40px, 5vw, 72px); border-top: 2px solid var(--heat-3); background: linear-gradient(100deg, #4a2412, #2a1b10 60%, var(--color-paper)); }
+.boosty__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg) var(--space-xl); }
+.boosty p { margin-top: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-lead); }
+.button--boosty { min-height: 56px; background: var(--heat-4); color: var(--heat-0); font-weight: 600; }
+.button--boosty:hover { background: var(--heat-5); }
+.footer-links .footer-boosty { color: var(--heat-4); text-decoration-color: currentColor; }
+.footer-links .footer-boosty:hover { color: var(--heat-5); }
+@media (max-width: 60rem) {
+  .header nav .nav-boosty { align-self: end; min-height: 36px; }
+}
+@media (max-width: 40rem) {
+  .button--boosty { width: 100%; }
+}

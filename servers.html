@@ -4,12 +4,12 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111a13">
 <meta name="description" content="Официальные серверы Dead Spark. Войди в НСК-1 через браузер или лаунчер Dead Spark.">
 <title>Серверы Dead Spark</title>
-<link rel="icon" href="favicon.svg?v=20261205.2" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css?v=20261205.2"><link rel="stylesheet" href="account.css?v=20261206"><link rel="stylesheet" href="support.css?v=20261205.2"><link rel="stylesheet" href="servers.css?v=20261205.2">
+<link rel="icon" href="favicon.svg?v=20261205.2" type="image/svg+xml"><link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="style.css?v=20261205.2"><link rel="stylesheet" href="account.css?v=20261206"><link rel="stylesheet" href="support.css?v=20261223"><link rel="stylesheet" href="servers.css?v=20261205.2">
 <script src="servers.js" defer></script><script type="module" src="account.js?v=20261206"></script>
 </head>
 <body class="servers-page">
 <a class="skip" href="#main-content">К содержанию</a>
-<header class="header"><div class="container header__bar"><a class="brand" href="index.html" aria-label="Dead Spark, на главную"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><nav aria-label="Основная навигация"><a href="index.html#about">Игра</a><a href="index.html#world">Карта</a><a href="index.html#coop">Режимы</a><a href="servers.html" aria-current="page">Серверы</a></nav><div class="header-actions"><button id="account-button" class="nav-cta" type="button" aria-haspopup="dialog" aria-controls="account-dialog">Войти</button><a class="nav-cta" href="https://deadspark-api.duckdns.org/play/">Играть</a></div></div></header>
+<header class="header"><div class="container header__bar"><a class="brand" href="index.html" aria-label="Dead Spark, на главную"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><nav aria-label="Основная навигация"><a href="index.html#about">Игра</a><a href="index.html#world">Карта</a><a href="index.html#coop">Режимы</a><a href="servers.html" aria-current="page">Серверы</a><a class="nav-boosty" href="https://boosty.to/deadspark/donate" target="_blank" rel="noopener noreferrer">Boosty</a></nav><div class="header-actions"><button id="account-button" class="nav-cta" type="button" aria-haspopup="dialog" aria-controls="account-dialog">Войти</button><a class="nav-cta" href="https://deadspark-api.duckdns.org/play/">Играть</a></div></div></header>
 <main id="main-content">
 <section class="server-intro container" aria-labelledby="servers-title">
   <h1 id="servers-title">Серверы</h1>
@@ -64,12 +64,21 @@
     <details class="join-troubleshooting"><summary>Лаунчер не открылся</summary><p>Запусти лаунчер из его текущей папки, затем снова нажми «Подключиться» и подтверди переход. Если ссылка не сработала, открой игру и выбери НСК-1 в разделе LAN → «Официальные». За помощью можно обратиться в <a href="#support">поддержку</a>.</p></details>
   </section>
 </section>
+<section class="boosty" aria-labelledby="boosty-title">
+  <div class="container boosty__inner">
+    <div>
+      <h2 id="boosty-title">Поддержи Dead Spark</h2>
+      <p>Нравится игра? Помоги её разработке на Boosty.</p>
+    </div>
+    <a class="button button--boosty" href="https://boosty.to/deadspark/donate" target="_blank" rel="noopener noreferrer">Поддержать на Boosty</a>
+  </div>
+</section>
 </main>
 <footer class="site-footer">
   <div class="container footer__inner">
     <div class="footer-brand"><a class="brand" href="index.html"><svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10.5v43M10.5 32h43M16.8 16.8l30.4 30.4M47.2 16.8 16.8 47.2"/></svg><span class="brand-name">Dead Spark</span></a><p>2D-выживание в заснеженном мире.</p></div>
     <nav class="footer-links" aria-label="Игра"><h2>Игра</h2><a href="index.html#start">Скачать</a><a href="index.html#world">Карта</a><a href="servers.html">Серверы</a></nav>
-    <section id="support" class="footer-links" aria-labelledby="support-title"><h2 id="support-title">Поддержка</h2><a href="https://t.me/belka_506" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://vk.ru/mrazishkovich" target="_blank" rel="noopener noreferrer">ВКонтакте</a><a href="personal-data-consent.html">Согласие на обработку данных</a></section>
+    <section id="support" class="footer-links" aria-labelledby="support-title"><h2 id="support-title">Поддержка</h2><a class="footer-boosty" href="https://boosty.to/deadspark/donate" target="_blank" rel="noopener noreferrer">Поддержать на Boosty</a><a href="https://t.me/belka_506" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://vk.ru/mrazishkovich" target="_blank" rel="noopener noreferrer">ВКонтакте</a><a href="personal-data-consent.html">Согласие на обработку данных</a></section>
   </div>
 </footer>
 <dialog id="account-dialog" aria-labelledby="account-title" aria-describedby="account-subtitle">
